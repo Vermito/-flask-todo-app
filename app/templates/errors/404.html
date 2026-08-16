@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="empty-state">
+    <i class="bi bi-signpost-split display-1"></i>
+    <h1 class="h3 mt-3">404 — Страница не найдена</h1>
+    <p class="text-secondary">Похоже, такой страницы не существует.</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary mt-2">На главную</a>
+</div>
+{% endblock %}

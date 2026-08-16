@@ -1,0 +1,46 @@
+# Байткод и кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Виртуальные окружения
+venv/
+.venv/
+env/
+ENV/
+
+# Переменные окружения / секреты
+.env
+.env.*
+!.env.example
+
+# База данных SQLite и instance-папка Flask
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Логи
+*.log
+
+# IDE (PyCharm)
+.idea/
+*.iml
+
+# Тесты и покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Сборка / дистрибутив
+build/
+dist/
+*.egg-info/
+
+# ОС
+.DS_Store
+Thumbs.db
+
+# Flask-Migrate (миграции коммитим, но не пересозданный __pycache__ внутри)
+migrations/__pycache__/

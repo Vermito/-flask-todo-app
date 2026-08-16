@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero text-center">
+    <i class="bi bi-check2-square display-1 text-primary"></i>
+    <h1 class="display-5 fw-bold mt-3">Управляйте задачами проще</h1>
+    <p class="lead text-secondary col-lg-6 mx-auto">
+        Категории, приоритеты, дедлайны и поиск — всё, что нужно для организации ваших дел,
+        в одном простом и быстром приложении.
+    </p>
+    <div class="d-flex gap-2 justify-content-center mt-4">
+        <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">
+            <i class="bi bi-rocket-takeoff me-1"></i>Начать бесплатно
+        </a>
+        <a href="{{ url_for('auth.login') }}" class="btn btn-outline-secondary btn-lg">Войти</a>
+    </div>
+</div>
+
+<div class="row g-4 mt-4">
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+            <i class="bi bi-tags fs-1 text-primary mb-2"></i>
+            <h5>Категории и приоритеты</h5>
+            <p class="text-secondary">Организуйте задачи по темам и важности.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+            <i class="bi bi-calendar-event fs-1 text-primary mb-2"></i>
+            <h5>Дедлайны</h5>
+            <p class="text-secondary">Сортируйте задачи по срокам и не пропускайте важное.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 text-center p-3">
+            <i class="bi bi-search fs-1 text-primary mb-2"></i>
+            <h5>Поиск и фильтры</h5>
+            <p class="text-secondary">Находите нужные задачи за секунды.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

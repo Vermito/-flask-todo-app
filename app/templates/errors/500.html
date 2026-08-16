@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="empty-state">
+    <i class="bi bi-exclamation-octagon display-1 text-danger"></i>
+    <h1 class="h3 mt-3">500 — Внутренняя ошибка сервера</h1>
+    <p class="text-secondary">Что-то пошло не так. Мы уже разбираемся.</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary mt-2">На главную</a>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+# Docker Compose для удобной локальной разработки.
+# Запуск: docker compose up --build
+#
+# По умолчанию используется SQLite (том web-instance).
+# Если нужен PostgreSQL — раскомментируйте сервис db и переменную DATABASE_URL ниже.
+
+services:
+  web:
+    build: .
+    container_name: todo_web
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      FLASK_CONFIG: production
+      # DATABASE_URL: postgresql://todo_user:todo_password@db:5432/todo_db
+    volumes:
+      - web-instance:/app/instance
+    # depends_on:
+    #   db:
+    #     condition: service_healthy
+    restart: unless-stopped
+
+  # --- Опционально: PostgreSQL вместо SQLite ---
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: todo_db
+  #   environment:
+  #     POSTGRES_USER: todo_user
+  #     POSTGRES_PASSWORD: todo_password
+  #     POSTGRES_DB: todo_db
+  #   volumes:
+  #     - db-data:/var/lib/postgresql/data
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U todo_user -d todo_db"]
+  #     interval: 5s
+  #     timeout: 5s
+  #     retries: 5
+  #   restart: unless-stopped
+
+volumes:
+  web-instance:
+  # db-data:

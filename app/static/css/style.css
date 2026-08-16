@@ -1,0 +1,52 @@
+/* Небольшие доработки поверх Bootstrap 5 */
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
+}
+
+.navbar {
+    background-color: var(--bs-body-bg);
+}
+
+.task-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.1);
+}
+.task-card.task-done {
+    opacity: .65;
+}
+.task-card.task-done .task-title {
+    text-decoration: line-through;
+}
+.task-card.task-overdue {
+    border-left: 4px solid var(--bs-danger);
+}
+
+.form-check-input.task-checkbox {
+    width: 1.4em;
+    height: 1.4em;
+    cursor: pointer;
+}
+
+.auth-card {
+    max-width: 420px;
+    margin: 2rem auto;
+}
+
+.hero {
+    padding: 4rem 0;
+}
+
+.empty-state {
+    padding: 4rem 1rem;
+    text-align: center;
+    color: var(--bs-secondary-color);
+}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col-lg-7 mx-auto">
+    <h1 class="h3 mb-4">
+        {% if is_edit %}
+            <i class="bi bi-pencil-square me-2"></i>Редактировать задачу
+        {% else %}
+            <i class="bi bi-plus-circle me-2"></i>Новая задача
+        {% endif %}
+    </h1>
+
+    <form method="POST" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control" + (" is-invalid" if form.title.errors else ""), autofocus=true) }}
+            {% for error in form.title.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control" + (" is-invalid" if form.description.errors else ""), rows=4) }}
+            {% for error in form.description.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                {{ form.priority.label(class="form-label") }}
+                {{ form.priority(class="form-select") }}
+            </div>
+            <div class="col-md-4 mb-3">
+                {{ form.category_id.label(class="form-label") }}
+                {{ form.category_id(class="form-select") }}
+            </div>
+            <div class="col-md-4 mb-3">
+                {{ form.due_date.label(class="form-label") }}
+                {{ form.due_date(class="form-control" + (" is-invalid" if form.due_date.errors else ""), type="date") }}
+                {% for error in form.due_date.errors %}<div class="invalid-feedback">{{ error }}</div>{% endfor %}
+            </div>
+        </div>
+
+        <div class="d-flex gap-2 mt-2">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('tasks.index') }}" class="btn btn-outline-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
