@@ -39,5 +39,5 @@ ENV PATH=/home/appuser/.local/bin:$PATH \
 
 EXPOSE 8000
 
-# Продакшн-сервер: gunicorn, 4 воркера
-CMD ["gunicorn", "-w", "4", "-b", "0.0.0.0:8000", "--access-logfile", "-", "wsgi:app"]
+# Снижаем количество воркеров с 4 до 1 для экономии оперативной памяти
+CMD ["gunicorn", "-w", "1", "-b", "0.0.0.0:8000", "--access-logfile", "-", "wsgi:app"]
